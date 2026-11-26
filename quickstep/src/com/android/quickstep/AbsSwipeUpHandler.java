@@ -1160,6 +1160,8 @@ public abstract class AbsSwipeUpHandler<
 
     @UiThread
     public void onGestureStarted(boolean isLikelyToStartNewTask) {
+        com.android.internal.dragonite.AxDragonite.pulse(
+                com.android.internal.dragonite.AxDragonite.QUICK_SWITCH);
         mContainerInterface.closeOverlay();
         TaskUtils.closeSystemWindowsAsync(CLOSE_SYSTEM_WINDOWS_REASON_RECENTS);
 
@@ -1323,6 +1325,8 @@ public abstract class AbsSwipeUpHandler<
 
     @VisibleForTesting
     protected void onSettledOnEndTarget() {
+        com.android.internal.dragonite.AxDragonite.end(
+                com.android.internal.dragonite.AxDragonite.QUICK_SWITCH);
         // Fast-finish the attaching animation if it's still running.
         maybeUpdateRecentsAttachedState(false);
         final GestureEndTarget endTarget = mGestureState.getEndTarget();
