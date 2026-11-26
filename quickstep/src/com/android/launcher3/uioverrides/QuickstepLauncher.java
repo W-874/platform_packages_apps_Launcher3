@@ -671,8 +671,17 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
     }
 
     @Override
+    public void onStateSetStart(LauncherState state) {
+        com.android.internal.dragonite.AxDragonite.pulse(
+                com.android.internal.dragonite.AxDragonite.LAUNCHER_ANIMATION);
+        super.onStateSetStart(state);
+    }
+
+    @Override
     public void onStateSetEnd(LauncherState state) {
         super.onStateSetEnd(state);
+        com.android.internal.dragonite.AxDragonite.end(
+                com.android.internal.dragonite.AxDragonite.LAUNCHER_ANIMATION);
         handlePendingActivityRequest();
 
         switch (state.ordinal) {
